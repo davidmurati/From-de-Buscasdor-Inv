@@ -2,7 +2,7 @@
 // STATE MANAGEMENT & PERSISTENCE
 // =====================================================================
 let currentResults = [];
-let apiUrl = localStorage.getItem('academic_search_api_url') || 'http://localhost:5000';
+let apiUrl = localStorage.getItem('academic_search_api_url') || 'https://backend-de-buscador-inv.onrender.com';
 let aiModel = localStorage.getItem('academic_search_ai_model') || 'deepseek/deepseek-v4-flash';
 
 // Synchronize Settings in DOM on load
@@ -59,10 +59,10 @@ const clusterLoading = document.getElementById('cluster-loading');
 tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
         const targetTab = btn.getAttribute('data-tab');
-        
+
         tabButtons.forEach(b => b.classList.remove('active'));
         tabContents.forEach(c => c.classList.remove('active'));
-        
+
         btn.classList.add('active');
         document.getElementById(targetTab).classList.add('active');
     });
@@ -80,20 +80,20 @@ settingsModal.addEventListener('click', (e) => {
 btnSaveSettings.addEventListener('click', () => {
     const inputUrl = document.getElementById('api-url').value.trim();
     const inputModel = document.getElementById('ai-model').value;
-    
+
     if (!inputUrl) {
         alert('Por favor introduce una dirección URL válida para el API Backend.');
         return;
     }
-    
+
     apiUrl = inputUrl;
     aiModel = inputModel;
-    
+
     localStorage.setItem('academic_search_api_url', apiUrl);
     localStorage.setItem('academic_search_ai_model', aiModel);
-    
+
     settingsModal.classList.remove('active');
-    
+
     // Test connection health
     checkBackendHealth();
 });
@@ -121,14 +121,14 @@ function openDrawer(article) {
     drawerTitle.textContent = article.title;
     drawerSource.textContent = `Fuente: ${article.source}`;
     drawerYear.textContent = `Año: ${article.year}`;
-    
+
     if (article.link && article.link !== 'No disponible') {
         drawerLink.href = article.link;
         drawerLink.classList.remove('hidden');
     } else {
         drawerLink.classList.add('hidden');
     }
-    
+
     drawerAbstract.textContent = article.abstract || 'Resumen no disponible.';
     detailsDrawer.classList.add('active');
 }
@@ -213,41 +213,41 @@ function startSearch() {
         },
         body: JSON.stringify(payload)
     })
-    .then(res => res.json())
-    .then(data => {
-        resultsLoading.classList.add('hidden');
-        btnSearch.disabled = false;
+        .then(res => res.json())
+        .then(data => {
+            resultsLoading.classList.add('hidden');
+            btnSearch.disabled = false;
 
-        if (data.success) {
-            const newResults = data.results || [];
-            const existingTitles = new Set(currentResults.map(r => r.title.toLowerCase().trim()));
-            let addedCount = 0;
-            
-            newResults.forEach(art => {
-                const tClean = art.title.toLowerCase().trim();
-                if (!existingTitles.has(tClean)) {
-                    currentResults.push(art);
-                    addedCount++;
-                    existingTitles.add(tClean);
+            if (data.success) {
+                const newResults = data.results || [];
+                const existingTitles = new Set(currentResults.map(r => r.title.toLowerCase().trim()));
+                let addedCount = 0;
+
+                newResults.forEach(art => {
+                    const tClean = art.title.toLowerCase().trim();
+                    if (!existingTitles.has(tClean)) {
+                        currentResults.push(art);
+                        addedCount++;
+                        existingTitles.add(tClean);
+                    }
+                });
+
+                renderResults(currentResults);
+                resultsCount.textContent = `Búsqueda finalizada. Se agregaron ${addedCount} nuevos artículos. Total acumulado: ${currentResults.length} artículos académicos.`;
+
+                if (currentResults.length > 0) {
+                    btnAIAnalyze.disabled = false;
+                    btnClusterAnalyze.disabled = false;
                 }
-            });
-            
-            renderResults(currentResults);
-            resultsCount.textContent = `Búsqueda finalizada. Se agregaron ${addedCount} nuevos artículos. Total acumulado: ${currentResults.length} artículos académicos.`;
-            
-            if (currentResults.length > 0) {
-                btnAIAnalyze.disabled = false;
-                btnClusterAnalyze.disabled = false;
+            } else {
+                showSearchError(data.error || 'Ocurrió un error inesperado al buscar.');
             }
-        } else {
-            showSearchError(data.error || 'Ocurrió un error inesperado al buscar.');
-        }
-    })
-    .catch(err => {
-        resultsLoading.classList.add('hidden');
-        btnSearch.disabled = false;
-        showSearchError(`Error de conexión con el backend en ${apiUrl}. Asegúrate de que Flask esté corriendo.\nDetalle: ${err.message}`);
-    });
+        })
+        .catch(err => {
+            resultsLoading.classList.add('hidden');
+            btnSearch.disabled = false;
+            showSearchError(`Error de conexión con el backend en ${apiUrl}. Asegúrate de que Flask esté corriendo.\nDetalle: ${err.message}`);
+        });
 }
 
 function clearAllSearches() {
@@ -263,13 +263,13 @@ function clearAllSearches() {
     btnAIAnalyze.disabled = true;
     btnClusterAnalyze.disabled = true;
     closeDrawer();
-    
+
     // Limpiar canvas de clusters
     if (clusterCanvas) {
         const ctx = clusterCanvas.getContext('2d');
         ctx.clearRect(0, 0, clusterCanvas.width, clusterCanvas.height);
     }
-    
+
     // Resetear leyenda
     clusterLegendList.innerHTML = `
         <div class="empty-state" style="padding: 20px 0;">
@@ -301,7 +301,7 @@ function renderResults(articles) {
     articles.forEach((art, index) => {
         const card = document.createElement('div');
         card.className = 'article-card';
-        
+
         // Tooltip detail for original titles if translated
         const hasTranslation = art.original_title && art.original_title !== art.title;
         const titleTooltip = hasTranslation ? `Título original: ${art.original_title}\nIdioma detectado: ${art.detected_lang}` : '';
@@ -384,24 +384,24 @@ function startAIAnalysis() {
         },
         body: JSON.stringify(payload)
     })
-    .then(res => res.json())
-    .then(data => {
-        aiLoading.classList.add('hidden');
-        btnAIAnalyze.disabled = false;
-        btnSearch.disabled = false;
+        .then(res => res.json())
+        .then(data => {
+            aiLoading.classList.add('hidden');
+            btnAIAnalyze.disabled = false;
+            btnSearch.disabled = false;
 
-        if (data.success) {
-            renderAIReport(data.report);
-        } else {
-            showAIError(data.error || 'Ocurrió un error en el análisis de relevancia con la IA.');
-        }
-    })
-    .catch(err => {
-        aiLoading.classList.add('hidden');
-        btnAIAnalyze.disabled = false;
-        btnSearch.disabled = false;
-        showAIError(`Error de red al conectar con el backend: ${err.message}`);
-    });
+            if (data.success) {
+                renderAIReport(data.report);
+            } else {
+                showAIError(data.error || 'Ocurrió un error en el análisis de relevancia con la IA.');
+            }
+        })
+        .catch(err => {
+            aiLoading.classList.add('hidden');
+            btnAIAnalyze.disabled = false;
+            btnSearch.disabled = false;
+            showAIError(`Error de red al conectar con el backend: ${err.message}`);
+        });
 }
 
 function renderAIReport(markdownText) {
@@ -482,29 +482,29 @@ function startClusterAnalysis() {
         },
         body: JSON.stringify(payload)
     })
-    .then(res => res.json())
-    .then(data => {
-        clusterLoading.classList.add('hidden');
-        document.getElementById('cluster-canvas-container').classList.remove('hidden');
-        btnClusterAnalyze.disabled = false;
-        btnSearch.disabled = false;
-        btnAIAnalyze.disabled = false;
+        .then(res => res.json())
+        .then(data => {
+            clusterLoading.classList.add('hidden');
+            document.getElementById('cluster-canvas-container').classList.remove('hidden');
+            btnClusterAnalyze.disabled = false;
+            btnSearch.disabled = false;
+            btnAIAnalyze.disabled = false;
 
-        if (data.success && data.data && !data.data.error) {
-            renderClusterMap(data.data);
-        } else {
-            const errorMsg = data.error || (data.data && data.data.error) || 'Ocurrió un error inesperado al calcular los clusters.';
-            alert(`Error en Clustering: ${errorMsg}`);
-        }
-    })
-    .catch(err => {
-        clusterLoading.classList.add('hidden');
-        document.getElementById('cluster-canvas-container').classList.remove('hidden');
-        btnClusterAnalyze.disabled = false;
-        btnSearch.disabled = false;
-        btnAIAnalyze.disabled = false;
-        alert(`Error de red al conectar con el backend Flask: ${err.message}`);
-    });
+            if (data.success && data.data && !data.data.error) {
+                renderClusterMap(data.data);
+            } else {
+                const errorMsg = data.error || (data.data && data.data.error) || 'Ocurrió un error inesperado al calcular los clusters.';
+                alert(`Error en Clustering: ${errorMsg}`);
+            }
+        })
+        .catch(err => {
+            clusterLoading.classList.add('hidden');
+            document.getElementById('cluster-canvas-container').classList.remove('hidden');
+            btnClusterAnalyze.disabled = false;
+            btnSearch.disabled = false;
+            btnAIAnalyze.disabled = false;
+            alert(`Error de red al conectar con el backend Flask: ${err.message}`);
+        });
 }
 
 let clusterAnimationId = null;
@@ -518,7 +518,7 @@ function renderClusterMap(clusterData) {
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
-    
+
     // Set internal resolution based on CSS size for high DPI
     const rect = canvas.getBoundingClientRect();
     canvas.width = rect.width;
@@ -623,7 +623,7 @@ function renderClusterMap(clusterData) {
     // Canvas event listeners
     canvas.addEventListener('mousemove', (e) => {
         const pos = getMousePos(e);
-        
+
         if (isPanning) {
             const dx = e.clientX - panStart.x;
             const dy = e.clientY - panStart.y;
@@ -647,7 +647,7 @@ function renderClusterMap(clusterData) {
             const n = nodes[i];
             const dx = mouseX - n.x;
             const dy = mouseY - n.y;
-            if (Math.sqrt(dx*dx + dy*dy) < n.radius) {
+            if (Math.sqrt(dx * dx + dy * dy) < n.radius) {
                 foundNode = n;
                 break;
             }
@@ -693,7 +693,7 @@ function renderClusterMap(clusterData) {
 
             const dx = mouseX - xx;
             const dy = mouseY - yy;
-            const dist = Math.sqrt(dx*dx + dy*dy);
+            const dist = Math.sqrt(dx * dx + dy * dy);
             if (dist < 4) {
                 foundLink = link;
                 break;
@@ -736,18 +736,18 @@ function renderClusterMap(clusterData) {
     // Add Wheel listener for Zooming centered on mouse cursor
     canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
-        
+
         const pos = getMousePos(e);
         const zoomFactor = e.deltaY < 0 ? 1.15 : 0.85;
-        
+
         // Boundaries for zoom scale
         const newZoomScale = Math.max(0.2, Math.min(6.0, zoomScale * zoomFactor));
-        
+
         // Shift pan offset to achieve zoom centered on cursor screen position
         const factor = newZoomScale / zoomScale;
         panOffset.x = pos.screenX - (pos.screenX - panOffset.x) * factor;
         panOffset.y = pos.screenY - (pos.screenY - panOffset.y) * factor;
-        
+
         zoomScale = newZoomScale;
     }, { passive: false });
 
@@ -801,13 +801,13 @@ function renderClusterMap(clusterData) {
         links.forEach(link => {
             const dx = link.target.x - link.source.x;
             const dy = link.target.y - link.source.y;
-            const dist = Math.sqrt(dx*dx + dy*dy) || 1;
-            
+            const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+
             // Target length of connections is 70px
             const targetLength = 70;
             const strength = 0.022;
             const force = (dist - targetLength) * strength;
-            
+
             const fx = (dx / dist) * force;
             const fy = (dy / dist) * force;
 
@@ -828,8 +828,8 @@ function renderClusterMap(clusterData) {
                 const b = nodes[j];
                 const dx = b.x - a.x;
                 const dy = b.y - a.y;
-                const dist = Math.sqrt(dx*dx + dy*dy) || 1;
-                
+                const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+
                 const minDistance = a.radius + b.radius + 15;
                 if (dist < minDistance) {
                     const force = (minDistance - dist) * 0.18;
@@ -881,13 +881,13 @@ function renderClusterMap(clusterData) {
 
         // Draw connections/links con intensidad dinámica basada en palabras clave compartidas
         links.forEach(link => {
-            const isHovered = hoveredLink === link || 
-                              (hoveredNode && (hoveredNode === link.source || hoveredNode === link.target));
+            const isHovered = hoveredLink === link ||
+                (hoveredNode && (hoveredNode === link.source || hoveredNode === link.target));
 
             ctx.beginPath();
             ctx.moveTo(link.source.x, link.source.y);
             ctx.lineTo(link.target.x, link.target.y);
-            
+
             const baseWeight = link.weight || 1;
             if (isHovered) {
                 ctx.strokeStyle = `rgba(255, 255, 255, ${Math.min(0.9, 0.35 + baseWeight * 0.15)})`;
@@ -906,8 +906,8 @@ function renderClusterMap(clusterData) {
         // Draw nodes
         nodes.forEach(node => {
             const isHovered = hoveredNode === node;
-            const isConnected = hoveredNode && links.some(l => 
-                (l.source === node && l.target === hoveredNode) || 
+            const isConnected = hoveredNode && links.some(l =>
+                (l.source === node && l.target === hoveredNode) ||
                 (l.target === node && l.source === hoveredNode)
             );
 
@@ -926,7 +926,7 @@ function renderClusterMap(clusterData) {
             ctx.beginPath();
             ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
             ctx.fillStyle = node.color;
-            
+
             // Add subtle glass gradient inside the node
             const gradient = ctx.createRadialGradient(node.x - 3, node.y - 3, 2, node.x, node.y, node.radius);
             gradient.addColorStop(0, '#ffffff');
@@ -956,9 +956,9 @@ function renderClusterMap(clusterData) {
             const screenX = hoveredNode.x * zoomScale + panOffset.x;
             const screenY = hoveredNode.y * zoomScale + panOffset.y;
             drawTooltip(
-                screenX, 
-                screenY - 28, 
-                `[${hoveredNode.label}] ${hoveredNode.title}`, 
+                screenX,
+                screenY - 28,
+                `[${hoveredNode.label}] ${hoveredNode.title}`,
                 `Fuente: ${hoveredNode.source} (${hoveredNode.year}) | Doble clic para abrir`
             );
         } else if (hoveredLink) {
@@ -967,9 +967,9 @@ function renderClusterMap(clusterData) {
             const screenX = mx * zoomScale + panOffset.x;
             const screenY = my * zoomScale + panOffset.y;
             drawTooltip(
-                screenX, 
-                screenY - 15, 
-                "Conexión de Similitud:", 
+                screenX,
+                screenY - 15,
+                "Conexión de Similitud:",
                 hoveredLink.reason
             );
         }
@@ -977,22 +977,22 @@ function renderClusterMap(clusterData) {
 
     function drawTooltip(x, y, line1, line2) {
         ctx.save();
-        
+
         ctx.font = 'bold 12px "Outfit", sans-serif';
         const w1 = ctx.measureText(line1).width;
         ctx.font = '11px "Outfit", sans-serif';
         const w2 = ctx.measureText(line2).width;
-        
+
         const tooltipWidth = Math.max(w1, w2) + 24;
         const tooltipHeight = 44;
-        
+
         let tx = x - tooltipWidth / 2;
         let ty = y - tooltipHeight;
-        
+
         // Keep inside boundaries
         tx = Math.max(8, Math.min(width - tooltipWidth - 8, tx));
         ty = Math.max(8, Math.min(height - tooltipHeight - 8, ty));
-        
+
         // Glassmorphic background
         ctx.beginPath();
         ctx.roundRect(tx, ty, tooltipWidth, tooltipHeight, 8);
@@ -1003,13 +1003,13 @@ function renderClusterMap(clusterData) {
         ctx.shadowBlur = 10;
         ctx.fill();
         ctx.stroke();
-        
+
         ctx.shadowBlur = 0; // reset shadow
-        
+
         // Text rendering
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
-        
+
         // Title line
         ctx.font = 'bold 12px "Outfit", sans-serif';
         ctx.fillStyle = '#ffffff';
@@ -1017,12 +1017,12 @@ function renderClusterMap(clusterData) {
         let text1 = line1;
         if (text1.length > 55) text1 = text1.substring(0, 52) + '...';
         ctx.fillText(text1, tx + 12, ty + 8);
-        
+
         // Meta description line
         ctx.font = '11px "Outfit", sans-serif';
         ctx.fillStyle = '#94a3b8';
         ctx.fillText(line2, tx + 12, ty + 24);
-        
+
         ctx.restore();
     }
 
@@ -1050,7 +1050,7 @@ function renderClusterLegend(clusters) {
             </div>
             <div class="legend-card-desc">${c.description}</div>
         `;
-        
+
         // Interaction: Hover legend card to blink or highlight corresponding nodes (optional but high class)
         clusterLegendList.appendChild(card);
     });
