@@ -1,0 +1,12 @@
+{
+  "name": "academic-searcher-frontend",
+  "version": "1.0.0",
+  "description": "Premium Glassmorphic Frontend for Academic Searcher",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

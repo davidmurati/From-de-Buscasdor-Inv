@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador Académico Inteligente & Multifuente</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-background"></div>
+    
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="glow-dot"></div>
+                <h1>Buscador Académico <span>Inteligente</span></h1>
+            </div>
+            <div class="header-actions">
+                <button id="open-settings" class="btn-icon" title="Configuración de Backend / IA">⚙️</button>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <div class="main-layout">
+            
+            <!-- LEFT PANEL: PARÁMETROS -->
+            <aside class="sidebar-panel">
+                <div class="panel-section">
+                    <h2>🔍 Parámetros de Búsqueda</h2>
+                    
+                    <div class="input-group">
+                        <label for="topic">Tema o Palabras Clave</label>
+                        <input type="text" id="topic" placeholder="Ej: Deep learning in medical imaging..." value="deep learning in medicine">
+                    </div>
+
+                    <div class="row-filters">
+                        <div class="input-group">
+                            <label for="year">Año (desde)</label>
+                            <input type="number" id="year" placeholder="Ej: 2022" value="2020">
+                        </div>
+                        <div class="input-group">
+                            <label for="limit">Resultados</label>
+                            <input type="number" id="limit" min="10" max="100" value="20">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FUENTES ACADÉMICAS -->
+                <div class="panel-section">
+                    <h2>🌐 Fuentes de Búsqueda</h2>
+                    <div class="sources-grid">
+                        <!-- Scholar -->
+                        <div class="source-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="src-scholar" checked>
+                                <span class="checkmark"></span>
+                                Google Scholar
+                            </label>
+                            <button class="btn-link" onclick="window.open('https://scholar.google.com', '_blank')" title="Ir a Google Scholar">🔗</button>
+                        </div>
+                        
+                        <!-- Semantic Scholar -->
+                        <div class="source-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="src-semantic" checked>
+                                <span class="checkmark"></span>
+                                Semantic Scholar
+                            </label>
+                            <button class="btn-link" onclick="window.open('https://www.semanticscholar.org', '_blank')" title="Ir a Semantic Scholar">🔗</button>
+                        </div>
+
+                        <!-- arXiv -->
+                        <div class="source-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="src-arxiv" checked>
+                                <span class="checkmark"></span>
+                                arXiv
+                            </label>
+                            <button class="btn-link" onclick="window.open('https://arxiv.org', '_blank')" title="Ir a arXiv">🔗</button>
+                        </div>
+
+                        <!-- PubMed -->
+                        <div class="source-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="src-pubmed">
+                                <span class="checkmark"></span>
+                                PubMed
+                            </label>
+                            <button class="btn-link" onclick="window.open('https://pubmed.ncbi.nlm.nih.gov', '_blank')" title="Ir a PubMed">🔗</button>
+                        </div>
+
+                        <!-- SciELO -->
+                        <div class="source-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="src-scielo" checked>
+                                <span class="checkmark"></span>
+                                SciELO
+                            </label>
+                            <button class="btn-link" onclick="window.open('https://scielo.org', '_blank')" title="Ir a SciELO">🔗</button>
+                        </div>
+
+                        <!-- RefSeek -->
+                        <div class="source-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" id="src-refseek" checked>
+                                <span class="checkmark"></span>
+                                RefSeek
+                            </label>
+                            <button class="btn-link" onclick="window.open('https://www.refseek.com', '_blank')" title="Ir a RefSeek">🔗</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IDIOMAS DE IA -->
+                <div class="panel-section">
+                    <h2>✍️ Idiomas de Búsqueda con IA</h2>
+                    <div class="langs-grid">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="lang-es" checked>
+                            <span class="checkmark"></span>
+                            Español
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="lang-en" checked>
+                            <span class="checkmark"></span>
+                            Inglés
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="lang-pt" checked>
+                            <span class="checkmark"></span>
+                            Portugués
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="lang-ja">
+                            <span class="checkmark"></span>
+                            Japonés
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="lang-de">
+                            <span class="checkmark"></span>
+                            Alemán
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="lang-fr">
+                            <span class="checkmark"></span>
+                            Francés
+                        </label>
+                    </div>
+                </div>
+
+                <div class="search-buttons-group">
+                    <button id="btn-search" class="btn-primary" style="flex: 2;">🔍 Buscar Artículos</button>
+                    <button id="btn-clear" class="btn-secondary" title="Limpiar todas las búsquedas y resultados" style="flex: 1;">🗑️ Limpiar</button>
+                </div>
+            </aside>
+
+            <!-- RIGHT PANEL: CONTENT & IA -->
+            <main class="content-panel">
+                
+                <!-- NAVIGATION TABS -->
+                <nav class="tabs-navigation">
+                    <button class="tab-btn active" data-tab="tab-results">📄 Artículos Encontrados</button>
+                    <button class="tab-btn" data-tab="tab-ai">🤖 Análisis de Relevancia IA</button>
+                    <button class="tab-btn" data-tab="tab-clusters" id="tab-btn-clusters">📊 Mapa de Clusters IA</button>
+                </nav>
+
+                <!-- TAB CONTENTS -->
+                <div class="tab-container">
+                    
+                    <!-- TAB 1: RESULTS LIST -->
+                    <div id="tab-results" class="tab-content active">
+                        <div class="results-meta">
+                            <span id="results-count">Ingresa un tema y haz clic en buscar para ver resultados.</span>
+                        </div>
+                        
+                        <!-- LOADING SKELETON -->
+                        <div id="results-loading" class="loading-container hidden">
+                            <div class="skeleton-card"></div>
+                            <div class="skeleton-card"></div>
+                            <div class="skeleton-card"></div>
+                        </div>
+
+                        <!-- CARDS WRAPPER -->
+                        <div id="results-list" class="cards-grid">
+                            <div class="empty-state">
+                                <div class="empty-icon">📚</div>
+                                <h3>Listo para buscar</h3>
+                                <p>Selecciona tus motores favoritos y presiona el botón de búsqueda para recopilar papers en lote.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: AI ANALYSIS -->
+                    <div id="tab-ai" class="tab-content">
+                        <div class="ai-question-box">
+                            <label for="ai-question">Tu Línea o Pregunta de Investigación:</label>
+                            <textarea id="ai-question" rows="3">¿Cuáles son las aplicaciones más novedosas y efectivas del aprendizaje profundo (Deep Learning) en el procesamiento de imágenes médicas para diagnóstico de tumores?</textarea>
+                            <button id="btn-ai-analyze" class="btn-ai" disabled>🧠 Evaluar Relevancia de Artículos con IA</button>
+                        </div>
+
+                        <div class="ai-report-container">
+                            <h3>Reporte de Relevancia IA</h3>
+                            
+                            <!-- AI LOADING -->
+                            <div id="ai-loading" class="ai-loading hidden">
+                                <div class="glow-spinner"></div>
+                                <p>La Inteligencia Artificial está traduciendo, ordenando y analizando tus artículos con la pregunta de investigación...</p>
+                            </div>
+
+                            <div id="ai-report" class="markdown-body">
+                                <div class="empty-state">
+                                    <div class="empty-icon">🤖</div>
+                                    <h3>Análisis no realizado</h3>
+                                    <p>Realiza primero una búsqueda y presiona 'Evaluar Relevancia con IA' para generar tu reporte científico automatizado.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: AI INFORMATION CLUSTERING MAP -->
+                    <div id="tab-clusters" class="tab-content">
+                        <div class="cluster-actions-box">
+                            <div class="cluster-desc">
+                                <h3>📊 Agrupamiento Semántico y Clustering</h3>
+                                <p>Agrupa tus artículos en clusters temáticos por similitud de contenido. La IA conectará las investigaciones y podrás navegar por ellas de forma gráfica.</p>
+                            </div>
+                            <button id="btn-cluster-analyze" class="btn-ai" style="padding: 10px 20px; font-size: 14px;" disabled>🧠 Agrupar en Clusters con IA</button>
+                        </div>
+
+                        <div class="cluster-visual-layout">
+                            <div class="canvas-container-wrapper">
+                                <div id="cluster-loading" class="ai-loading hidden">
+                                    <div class="glow-spinner"></div>
+                                    <p>La IA está agrupando tus artículos semánticamente y trazando el mapa visual...</p>
+                                </div>
+                                <div id="cluster-canvas-container" class="canvas-inner">
+                                    <canvas id="cluster-canvas" width="600" height="400"></canvas>
+                                    <div class="canvas-instructions">
+                                        💡 <strong>Interactúa</strong>: Arrastra los círculos para moverlos. Pasa el cursor para ver el título. Doble clic para abrir el enlace oficial.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cluster-legend-panel">
+                                <h3>🏷️ Leyenda de Clusters</h3>
+                                <div id="cluster-legend-list" class="legend-list">
+                                    <div class="empty-state" style="padding: 20px 0;">
+                                        <div class="empty-icon" style="font-size: 24px;">📊</div>
+                                        <h4 style="font-size: 13.5px; color: var(--text-white);">Sin clusters calculados</h4>
+                                        <p style="font-size: 11.5px; line-height: 1.4;">Presiona 'Agrupar en Clusters con IA' para generar la clasificación.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- PERSISTENT DETAILS DRAWER FOR ABSTRACT -->
+    <div id="details-drawer" class="details-drawer">
+        <div class="drawer-header">
+            <h3>Detalle del Artículo</h3>
+            <button id="close-drawer" class="btn-close">&times;</button>
+        </div>
+        <div class="drawer-content">
+            <h2 id="drawer-title">Título del Paper</h2>
+            <div id="drawer-meta" class="drawer-meta">
+                <span id="drawer-source">Fuente: Google Scholar</span>
+                <span id="drawer-year">Año: 2023</span>
+            </div>
+            <a id="drawer-link" href="#" target="_blank" class="drawer-link">🌐 Abrir enlace oficial</a>
+            <div class="abstract-section">
+                <h4>Resumen / Abstract:</h4>
+                <p id="drawer-abstract">Contenido del resumen académico...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>⚙️ Configuración del Backend e IA</h2>
+                <button id="close-settings" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="api-url">API Backend URL (Flask)</label>
+                    <input type="text" id="api-url" value="http://localhost:5000" placeholder="https://tu-api.onrender.com">
+                    <small>Usa <code>http://localhost:5000</code> para local, o la URL de Render para producción.</small>
+                </div>
+                <div class="input-group">
+                    <label for="ai-model">Modelo de IA (OpenRouter)</label>
+                    <select id="ai-model">
+                        <option value="deepseek/deepseek-v4-flash" selected>DeepSeek V4 Flash (Económico / Rápido)</option>
+                        <option value="deepseek/deepseek-v4-flash:free">DeepSeek V4 Flash Free (Gratuito / Rápido)</option>
+                        <option value="google/gemma-2-9b-it:free">Gemma 2 9B Free (Gratuito / Google)</option>
+                        <option value="google/gemini-2.5-flash">Gemini 2.5 Flash</option>
+                        <option value="meta-llama/llama-3-8b-instruct">Llama 3 8B Instruct</option>
+                        <option value="openai/gpt-4o-mini">GPT-4o Mini</option>
+                    </select>
+                </div>
+                <div class="security-note">
+                    <p>🔒 <strong>Seguridad del API Key</strong>: La clave de OpenRouter se lee de forma 100% segura mediante variables de entorno del servidor Python (Render / .env), por lo que nunca está expuesta al frontend ni a ojos de terceros.</p>
+                </div>
+                <button id="btn-save-settings" class="btn-primary">Guardar Configuración</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
