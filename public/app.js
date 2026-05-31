@@ -317,7 +317,7 @@ function renderResults(articles) {
             </div>
             <div class="card-actions">
                 <button class="btn-card show-abstract">📄 Ver Resumen</button>
-                ${art.link && art.link !== 'No disponible' ? `<button class="btn-card" onclick="window.open('${art.link}', '_blank'); event.stopPropagation();">🌐 Abrir enlace</button>` : ''}
+                ${art.link && art.link !== 'No disponible' ? `<button class="btn-card open-link">🌐 Abrir enlace</button>` : ''}
             </div>
         `;
 
@@ -327,6 +327,15 @@ function renderResults(articles) {
             e.stopPropagation();
             openDrawer(art);
         });
+
+        // Add dynamic event listener for opening the link securely and cleanly (CSP Compliant)
+        const btnOpen = card.querySelector('.open-link');
+        if (btnOpen) {
+            btnOpen.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.open(art.link, '_blank');
+            });
+        }
 
         resultsList.appendChild(card);
     });
